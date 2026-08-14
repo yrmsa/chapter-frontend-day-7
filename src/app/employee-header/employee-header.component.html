@@ -1,0 +1,22 @@
+<div class="card-list">
+  @for (item of listIdAndName; track $index) {
+    <app-employee-card [emp]="item" (callback)="handleItemSelection($event)"></app-employee-card>
+  }
+</div>
+
+@if (!data) {
+    <p>Employee data not found!</p>
+}
+@else {
+    <p>employee data</p>
+    <p>name: {{ data.name }}</p>
+    <p>salary: {{ data.salary.amount }}</p>
+
+    <app-employee-detail
+        [salaryData]="data.salary"
+        (salaryIncrease)="handleSalaryIncrease($event)"
+    >
+    </app-employee-detail>
+}
+
+

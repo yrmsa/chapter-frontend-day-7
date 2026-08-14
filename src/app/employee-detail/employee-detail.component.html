@@ -1,0 +1,10 @@
+@if (!salaryData) {
+    <p>salary data not found!</p>
+}
+@else {
+    <p>salary: {{ salaryData.amount | currency:salaryData.currency:'symbol-narrow' }}</p>
+    <div class="input-row">
+        <input type="number" min="0" max="100" [(ngModel)]="percentage" placeholder="% increase" (keydown)="handleKeyDown($event)">
+        <button type="button" (click)="handleSalaryIncrease()">increase salary</button>
+    </div>
+}
